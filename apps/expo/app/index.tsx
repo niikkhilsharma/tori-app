@@ -1,17 +1,18 @@
 import { HomeScreen } from 'app/features/home/screen'
-import { Stack, useRouter } from 'expo-router'
+import { Stack } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
 
 export default function Screen() {
-  const router = useRouter()
-
   return (
     <>
+      <StatusBar style="dark" />
       <Stack.Screen
         options={{
-          title: 'Home',
+          headerShown: false,
+          title: 'Tori',
         }}
       />
-      <HomeScreen onLinkPress={() => router.push('/user/nate')} />
+      <HomeScreen />
     </>
   )
 }

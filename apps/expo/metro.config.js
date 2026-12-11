@@ -20,8 +20,25 @@ config.resolver.nodeModulesPaths = [
 // enable package exports - required for tamagui v2 subpath imports
 config.resolver.unstable_enablePackageExports = true
 
-// ensure native conditions are resolved for packages using exports
+// Native needs the react-native export. Web must not: Tamagui lists that
+// condition before "browser", so including it makes Expo web load the native
+// build and crash on React Native internals.
 config.resolver.unstable_conditionNames = ['require', 'react-native', 'import']
+
+config.resolver.resolveRequest = (context, moduleName, platform) => {
+  if (platform === 'web') {
+    return context.resolveRequest(
+      {
+        ...context,
+        unstable_conditionNames: ['browser', 'require', 'import'],
+      },
+      moduleName,
+      platform,
+    )
+  }
+
+  return context.resolveRequest(context, moduleName, platform)
+}
 
 config.transformer = { ...config.transformer, unstable_allowRequireContext: true }
 config.transformer.minifierPath = require.resolve('metro-minify-terser')
