@@ -7,7 +7,7 @@ import { Provider } from 'app/provider'
 
 export const unstable_settings = {
   // Ensure that reloading on `/user` keeps a back button present.
-  initialRouteName: 'Home',
+  anchor: 'index',
 }
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.

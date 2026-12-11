@@ -2,10 +2,8 @@
 
 import { Button, Paragraph, YStack } from '@my/ui'
 import { ChevronLeft } from '@tamagui/lucide-icons'
-import { useRouter } from 'solito/navigation'
 
-export function UserDetailScreen({ id }: { id: string }) {
-  const router = useRouter()
+export function UserDetailScreen({ id, onBack }: { id: string; onBack: () => void }) {
   if (!id) {
     return null
   }
@@ -24,7 +22,7 @@ export function UserDetailScreen({ id }: { id: string }) {
       >{`User ID: ${id}`}</Paragraph>
       <Button
         icon={ChevronLeft}
-        onPress={() => router.back()}
+        onPress={onBack}
       >
         Go Home
       </Button>
