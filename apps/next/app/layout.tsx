@@ -1,5 +1,13 @@
 import type { Metadata } from 'next'
+import { Manrope } from 'next/font/google'
 import { NextTamaguiProvider } from 'app/provider/NextTamaguiProvider'
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-manrope',
+})
 
 export const metadata: Metadata = {
   title: 'Tamagui • App Router',
@@ -12,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // You can use `suppressHydrationWarning` to avoid the warning about mismatched content during hydration in dev mode
     <html
       lang="en"
+      className={manrope.variable}
       suppressHydrationWarning
     >
       <body>

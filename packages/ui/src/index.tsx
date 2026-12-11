@@ -8,6 +8,10 @@ export * from './SwitchRouterButton'
 export * from './logo'
 export * from './live-pill'
 export * from './tab-item'
+export * from './stat-card'
+export * from './search-input'
+export * from './filter-badge'
+export * from './game-card'
 
 // type augmentation for tamagui custom config
 import type { Conf } from '@my/config'

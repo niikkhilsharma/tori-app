@@ -1762,6 +1762,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@expo-google-fonts/manrope@npm:^0.4.3":
+  version: 0.4.3
+  resolution: "@expo-google-fonts/manrope@npm:0.4.3"
+  checksum: 10/9c6b92375e11f9ec042ba044202992c0c4fd3712b93a8aaf99ddac7184c67c574756be40ed7e43e62d18c34c5845c4379865bc8e598e07c2b40cac6513caa2b3
+  languageName: node
+  linkType: hard
+
 "@expo/cli@npm:^58.1.24":
   version: 58.1.24
   resolution: "@expo/cli@npm:58.1.24"
@@ -2797,6 +2804,7 @@ __metadata:
   dependencies:
     "@my/config": "npm:0.0.1"
     "@tamagui/build": "npm:2.0.0-rc.16"
+    "@tamagui/lucide-icons": "npm:2.0.0-rc.16"
     "@tamagui/toast": "npm:2.0.0-rc.16"
     tamagui: "npm:2.0.0-rc.16"
   languageName: unknown
@@ -9251,6 +9259,7 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^7.29.7"
     "@babel/runtime": "npm:^7.26.0"
+    "@expo-google-fonts/manrope": "npm:^0.4.3"
     "@expo/metro-runtime": "npm:~58.0.19"
     "@my/ui": "npm:0.0.1"
     "@react-navigation/bottom-tabs": "npm:^7.3.10"
