@@ -2,6 +2,7 @@
 
 import { MessageCircle } from '@tamagui/lucide-icons'
 import { Text, XStack, YStack } from 'tamagui'
+import { openWhatsApp } from '../../utils/whatsapp'
 
 const ink = '#1A1C19'
 const body = '#5C615C'
@@ -44,6 +45,9 @@ export function NobodyHereCard() {
         rounded={999}
         accessibilityRole="button"
         accessibilityLabel="Post a request"
+        onPress={() => {
+          openWhatsApp()
+        }}
         pressStyle={{ opacity: 0.7 }}
       >
         <MessageCircle

@@ -1,17 +1,10 @@
 'use client'
 
-import { Calendar, Clock, Feather, MapPin, UserPlus, Users, Volleyball } from '@tamagui/lucide-icons'
+import { Calendar, Clock, MapPin, UserPlus, Users } from '@tamagui/lucide-icons'
 import { Text, XStack, YStack } from 'tamagui'
 
-const sports = {
-  badminton: { title: 'Badminton', Icon: Feather, color: '#C4A15A' },
-  football: { title: 'Football', Icon: Volleyball, color: '#1A1C19' },
-}
-
-export type GameSport = keyof typeof sports
-
 type GameCardProps = {
-  sport: GameSport
+  title: string
   status: string
   summary: string
   when: string
@@ -60,7 +53,7 @@ function MetaRow({
 }
 
 export function GameCard({
-  sport,
+  title,
   status,
   summary,
   when,
@@ -70,7 +63,6 @@ export function GameCard({
   posted,
   onJoin,
 }: GameCardProps) {
-  const { title, Icon, color } = sports[sport]
   const left = Math.max(spots - joined, 0)
   const spotLabel = left === 1 ? '1 spot left' : `${left} spots left`
 
@@ -96,11 +88,14 @@ export function GameCard({
           items="center"
           justify="center"
         >
-          <Icon
-            size={22}
-            color={color}
-            strokeWidth={2}
-          />
+            <Text
+              fontFamily="Inter"
+              fontSize={16}
+              lineHeight={20}
+              color={ink}
+            >
+              {title.charAt(0).toUpperCase()}
+            </Text>
         </YStack>
         <YStack
           flex={1}

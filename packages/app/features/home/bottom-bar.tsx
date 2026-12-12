@@ -3,12 +3,13 @@
 import { TabItem, XStack, type TabIconName } from '@my/ui'
 import { useState } from 'react'
 import { useSafeArea } from '../../provider/safe-area/use-safe-area'
+import { openWhatsApp } from '../../utils/whatsapp'
 
 const tabs: { icon: TabIconName; label: string }[] = [
   { icon: 'Home', label: 'Home' },
-  { icon: 'Search', label: 'Find' },
-  { icon: 'MessageCircle', label: 'Requests' },
   { icon: 'Wallet', label: 'Wallet' },
+  { icon: 'MessageCircle', label: 'Requests' },
+  { icon: 'Search', label: 'Find' },
 ]
 
 export function BottomBar() {
@@ -42,7 +43,13 @@ export function BottomBar() {
           icon={tab.icon}
           label={tab.label}
           active={tab.icon === active}
-          onPress={() => setActive(tab.icon)}
+          onPress={() => {
+            if (tab.label === 'Requests') {
+              openWhatsApp()
+              return
+            }
+            setActive(tab.icon)
+          }}
         />
       ))}
     </XStack>
